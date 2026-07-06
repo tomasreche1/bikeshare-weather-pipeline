@@ -1,0 +1,29 @@
+# Pipeline configuration — edit months or paths here, no code changes needed.
+
+# Months to ingest (YYYYMM). Jersey City files are small (1-4 MB each);
+# the same pipeline handles full-NYC files by removing the "JC-" prefix
+# in extract.py, but those are ~1 GB/month.
+months:
+  - "202601"
+  - "202602"
+  - "202603"
+  - "202604"
+  - "202605"
+  - "202606"
+
+city:
+  name: "Jersey City, NJ"
+  latitude: 40.7178
+  longitude: -74.0431
+  timezone: "America/New_York"
+
+paths:
+  raw_dir: "data/raw"
+  warehouse: "data/warehouse.duckdb"
+  quality_report: "data/quality_report.json"
+
+validation:
+  min_trip_minutes: 1      # sub-minute trips are dock re-racks, not real rides
+  max_trip_minutes: 1440   # trips "longer" than a day are unclosed rentals
+  lat_bounds: [40.60, 40.90]
+  lng_bounds: [-74.20, -73.90]

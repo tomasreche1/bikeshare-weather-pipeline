@@ -1,0 +1,19 @@
+# Data files are downloaded by the pipeline, not committed (see data/README.md)
+data/raw/
+data/*.duckdb
+data/*.duckdb.wal
+data/quality_report.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Private study/prep notes - never published
+LEARNING.md
+INTERVIEW_NOTES.md
